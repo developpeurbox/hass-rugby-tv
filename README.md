@@ -74,13 +74,39 @@ La carte est **embarquée** dans l'intégration (`custom_components/rugby_tv/www
 > [!WARNING]
 > N'installez pas en plus le dépôt `ha-rugby-tv-game-card` : la carte serait chargée deux fois. Si vous l'aviez déjà installé, supprimez-le de HACS ainsi que sa ressource dans **Paramètres → Tableaux de bord → Ressources**.
 
-Ajoutez-la ensuite à votre dashboard :
+Ajoutez-la ensuite à votre dashboard (**Ajouter une carte** → **Rugby TV Game Card**). Toutes les options sont disponibles dans l'éditeur graphique. Le sélecteur de sensor liste tous les sensors de l'intégration Rugby TV, **même s'ils ont été renommés**.
 
 ```yaml
 type: custom:rugby-tv-game-card
 entity: sensor.rugby_toulouse
 footer_bg: "rgba(0,0,0,0.6)"
 footer_color: "#e63946"
+```
+
+| Option | Valeurs | Défaut | Description |
+|---|---|---|---|
+| `entity` | entity_id | — | Sensor Rugby TV à afficher (obligatoire) |
+| `mode` | `full` / `mini` | `full` | `mini` affiche uniquement le match, le jour et la chaîne sur une ligne |
+| `mini_show_time` | `true` / `false` | `true` | Affiche l'heure en mode mini |
+| `scale` | `40` à `150` | `100` | Taille de la carte en %, pratique pour réduire sur smartphone |
+| `theme` | `dark` / `light` / `auto` | `dark` | `auto` suit le thème Home Assistant (clair/sombre dynamique) |
+| `background` | couleur CSS ou variable | selon le thème | Remplace le fond de la carte, ex. `#ffffff` ou `var(--card-background-color)` |
+| `channel_color` | couleur CSS ou variable | selon le thème | Couleur de la chaîne TV et du type de match (compétition) |
+| `footer_bg` | couleur CSS | selon le thème | Fond du bandeau de date |
+| `footer_color` | couleur CSS | selon le thème | Couleur du texte du bandeau de date |
+
+> [!NOTE]
+> L'éditeur graphique limite la taille à 120 % ; le YAML accepte jusqu'à 150 %.
+> Un clic sur la carte (complète ou mini) ouvre la feuille de match, si elle est disponible.
+
+Exemple : carte mini, réduite à 80 % et qui suit le thème de Home Assistant :
+
+```yaml
+type: custom:rugby-tv-game-card
+entity: sensor.rugby_toulouse
+mode: mini
+scale: 80
+theme: auto
 ```
 
 Pour afficher tous vos matchs :
@@ -132,7 +158,7 @@ logger:
   
   | Attribut          | Description                                          |
   | ------------------ | ----------------------------------------------------- |
-  | `state`             | Nom du diffuseur TV principal (ex: Canal +), ou "Aucun match" |
+  | `state`             | Nom du diffuseur TV principal (ex: Canal +), "Non renseigné" si aucun diffuseur, ou "Aucun match" |
   | `team`              | Nom complet du club suivi                              |
   | `logoTeam`          | URL du logo du club suivi                              |
   | `competition`       | "TOP 14" ou "PRO D2"                                   |
@@ -150,4 +176,6 @@ logger:
   | `diffuseur2` / `logoDiffuseur2` | Nom / logo du 2e diffuseur TV (s'il y en a un) |
   | `game`              | Texte "Domicile - Extérieur"                             |
   | `lien_match`        | URL de la feuille de match LNR                          |
+  | `slug`              | Identifiant du club suivi                               |
+  | `scraped_at`        | Date/heure du dernier scraping (ex: 2026-10-04 17:02:15) |
   </details>

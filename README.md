@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="/doc/images/example.png" alt="Exemple d'affichage" width="400"/>
+  <img src="/doc/images/example.jpg" alt="Exemple d'affichage" width="400"/>
 </p>
 
 # Rugby TV — Intégration HACS pour Home Assistant
@@ -100,7 +100,9 @@ footer_color: "#e63946"
 > Un clic sur la carte (complète ou mini) ouvre la feuille de match, si elle est disponible.
 
 Exemple : carte mini, réduite à 80 % et qui suit le thème de Home Assistant :
-
+<p align="center">
+  <img src="/doc/images/mini.jpg" alt="Exemple d'affichage" width="400"/>
+</p>
 ```yaml
 type: custom:rugby-tv-game-card
 entity: sensor.rugby_toulouse

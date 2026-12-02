@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="/doc/images/example.jpg" alt="Exemple d'affichage" width="400"/>
+  <img src="/doc/images/exemple.jpg" alt="Exemple d'affichage" width="400"/>
 </p>
 
 # Rugby TV — Intégration HACS pour Home Assistant
